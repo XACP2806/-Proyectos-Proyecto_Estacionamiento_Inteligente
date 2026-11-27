@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b2e"><title>ParkLab — Estacionamiento inteligente</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="parking.css"></head>
+<body>
+<aside class="sidebar"><a class="brand" href="./"><span class="brand-icon">P</span> ParkLab<span class="brand-dot">.</span></a><div class="workspace">LABORATORIO DE CONCURRENCIA</div><nav><a class="nav-item active" href="#simulador"><span>▦</span> Simulador</a><a class="nav-item" href="#registro"><span>≡</span> Registro de ejecución</a><a class="nav-item" href="#comparacion"><span>▥</span> Comparar versiones</a></nav><div class="side-note"><span class="mini-icon">⌘</span><strong>Un espacio. Varios hilos.</strong><p>Explora qué sucede cuando los vehículos comparten el mismo recurso.</p><span class="tag">Memoria compartida</span></div><div class="side-footer">PROYECTO ESTACIONAMIENTO<br><strong>Grupo 03</strong> <span>Python · Concurrencia</span></div></aside>
+<main id="simulador"><header><div class="breadcrumb">Proyecto / <strong>Simulador</strong></div><span class="preview-badge"><i></i> Versión: carros superpuestos</span></header>
+<section class="page-heading"><div><div class="eyebrow">ESTACIONAMIENTO INTELIGENTE</div><h1>La concurrencia, en movimiento<span>.</span></h1><p>Configura una simulación y observa cómo cada hilo comparte el estacionamiento.</p></div><a class="source-link" href="https://github.com/XACP2806/-Proyectos-Proyecto_Estacionamiento_Inteligente" target="_blank" rel="noopener">Ver proyecto ↗</a></section>
+<section class="dashboard"><section class="panel config"><div class="section-title"><h2>Configura el escenario</h2></div><label for="version">Versión de la simulación</label><select id="version"><option value="basic-unsafe">Básico · Sin sincronización</option><option value="basic-safe">Básico · Con mutex</option><option value="complex-unsafe">Complejo · Sin sincronización</option><option value="complex-safe" selected>Complejo · Con mutex</option></select><div id="version-note" class="version-note"></div><div class="number-fields"><div><label for="capacity">Capacidad</label><div class="number-wrap"><input id="capacity" type="number" min="1" max="12" value="4"><span>puestos</span></div></div><div><label for="vehicles">Vehículos</label><div class="number-wrap"><input id="vehicles" type="number" min="1" max="30" value="8"><span>hilos</span></div></div></div><div class="range-label"><label for="speed">Velocidad de reproducción</label><output id="speed-value">1×</output></div><input id="speed" type="range" min="1" max="4" value="2"><div class="range-hints"><span>Más pausada</span><span>Más rápida</span></div><div class="switch-row"><div><strong>Resaltar sección crítica</strong><small>Identifica el acceso al recurso</small></div><input id="highlight" type="checkbox" role="switch" checked aria-label="Resaltar sección crítica"></div><button id="start" class="primary">▶ <span>Iniciar simulación</span></button><div class="secondary-controls"><button id="step">Avanzar un paso</button><button id="reset">↺ Reiniciar</button></div><button id="quick-demo" class="quick-demo" type="button">Probar 1 puesto y 2 vehículos</button><p class="demo-note">Simulación didáctica en JavaScript. Esta interfaz no ejecuta los hilos de Python.</p></section>
+<section class="panel visualization">
+  <div class="section-title">
+    <div><h2>Parqueadero en vivo</h2><div class="map-resource" id="resource-type">Diccionario de puestos</div></div>
+    <span id="status" class="status">Listo para iniciar</span>
+  </div>
+  <div class="parking-topline"><span id="map-summary">Puestos disponibles</span><span id="lock-state">Mutex libre</span></div>
+  <div id="parking" class="parking-scene" aria-hidden="true">
+    <div class="scene-lot"></div>
+    <div class="scene-road"><span>› › ›</span><span>› › ›</span></div>
+    <div class="scene-queue-road"></div>
+    <span class="scene-sign scene-entry">Entrada</span>
+    <span class="scene-sign scene-exit">Salida</span>
+    <span class="scene-sign scene-queue-label">Fila exterior</span>
+    <div id="scene-gate" class="scene-gate"></div>
+    <div id="scene-bays"></div>
+    <div id="scene-cars"></div>
+  </div>
+  <div id="event-caption" class="event-caption map-event" aria-live="polite">Todo preparado. Inicia la simulación para ver la asignación de puestos.</div>
+  <div class="parking-legend map-legend"><span><i class="free-dot"></i> Libre</span><span><i class="occupied-dot"></i> Estacionado</span><span><i class="queue-dot"></i> En espera</span><span><i class="conflict-dot"></i> Conflicto</span></div>
+  <div class="map-examples">
+    <div class="map-example"><span class="example-diagram example-overflow" aria-hidden="true"><i></i><i></i></span><div><strong>Sobrecupo</strong><small>Básico sin sincronización</small></div></div>
+    <div class="map-example"><span class="example-diagram example-duplicate" aria-hidden="true"><i></i><i></i></span><div><strong>Doble asignación</strong><small>Complejo sin sincronización</small></div></div>
+  </div>
+  <div class="queue-title"><h3>Vehículos / hilos</h3><span id="queue-count">8 vehículos preparados</span></div>
+  <div id="vehicle-queue" class="vehicle-queue"></div>
+</section></section>
+<section class="stats" aria-label="Métricas"><article><span>ESPACIOS DISPONIBLES</span><div><strong id="stat-free">4</strong><small id="stat-capacity">/ 4 puestos</small></div><div class="stat-line green"></div></article><article><span>VEHÍCULOS ADMITIDOS</span><div><strong id="stat-accepted">0</strong><small>en esta ejecución</small></div><div class="stat-line blue"></div></article><article><span>VEHÍCULOS RECHAZADOS</span><div><strong id="stat-rejected">0</strong><small>sin disponibilidad</small></div><div class="stat-line gray"></div></article><article><span>CONFLICTOS DETECTADOS</span><div><strong id="stat-conflicts">0</strong><small id="conflict-message">Sin incidencias</small></div><div class="stat-line orange"></div></article></section>
+<section class="panel log-panel" id="registro"><div class="section-title"><div><h2>Registro de ejecución</h2><p>Cada operación, desde la lectura hasta la actualización del recurso.</p></div><button id="export">↓ Exportar CSV</button></div><div class="table-scroll"><table><thead><tr><th>PASO</th><th>HILO</th><th>OPERACIÓN</th><th>ESTADO ANTERIOR</th><th>RESULTADO</th><th>ESTADO POSTERIOR</th></tr></thead><tbody id="log"></tbody></table></div><div class="log-footer"><span id="log-count">0 operaciones registradas</span><span id="final-resource">Estado inicial · Todos los puestos libres</span></div></section>
+<section class="panel comparison" id="comparacion"><div class="section-title"><div><h2>Cuatro versiones, un mismo escenario</h2><p>Selecciona una versión para explorar cómo cambia el acceso al recurso.</p></div><span class="label-muted">EXPLORA Y COMPARA</span></div><div id="version-cards" class="version-cards"></div><div class="history-wrap"><h3>Resultados de tus ejecuciones</h3><p id="history-empty">Completa una simulación para guardar aquí su resultado durante esta sesión.</p><div id="history"></div></div></section><footer><span>ParkLab · Grupo 03</span><span>Un laboratorio visual de memoria compartida y exclusión mutua.</span></footer></main><script src="engine.js"></script><script src="parking.js"></script><script src="app.js"></script></body></html>
