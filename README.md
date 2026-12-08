@@ -129,3 +129,6 @@ En estos escenarios el recurso termina libre. Ese estado final no descarta error
 Se comprobó la sintaxis de JavaScript y se realizaron pruebas automatizadas del modelo y los controladores: cuatro versiones, estado final, reinicio y reproducción/pausa. La revisión visual desde el entorno de desarrollo no pudo completarse por restricciones de conexión.
 
 Proyecto base: https://github.com/XACP2806/-Proyectos-Proyecto_Estacionamiento_Inteligente
+
+## Video de demostración
+https://drive.google.com/file/d/1FMljuigTRDZTp4Ms_33azNHYWf7e-hdP/view?usp=drive_link
